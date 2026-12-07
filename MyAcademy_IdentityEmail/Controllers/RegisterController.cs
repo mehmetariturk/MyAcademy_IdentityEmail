@@ -13,6 +13,7 @@ namespace MyAcademy_IdentityEmail.Controllers
             _userManager = userManager;
         }
 
+        [HttpGet]
         public IActionResult SignUp()
         {
             return View();
@@ -26,7 +27,9 @@ namespace MyAcademy_IdentityEmail.Controllers
                 Name = userRegisterViewModel.Name,
                 Surname = userRegisterViewModel.Surname,
                 Email = userRegisterViewModel.Email,
-                UserName = userRegisterViewModel.Username
+                UserName = userRegisterViewModel.Username,
+                Description = "Test",
+                ImageUrl = "Test"
             };
 
             var result = await _userManager.CreateAsync(appUser, userRegisterViewModel.Password);

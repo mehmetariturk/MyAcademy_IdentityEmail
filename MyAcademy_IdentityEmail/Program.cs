@@ -1,8 +1,12 @@
+using Microsoft.AspNetCore.Identity;
 using MyAcademy_IdentityEmail.Context;
+using MyAcademy_IdentityEmail.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<EmailContext>();
+
+builder.Services.AddIdentity<AppUser, IdentityRole>().AddEntityFrameworkStores<EmailContext>().AddDefaultTokenProviders();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
